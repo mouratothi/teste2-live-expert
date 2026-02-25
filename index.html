@@ -268,7 +268,15 @@
                 let player;
                 let progressInterval;
                 let videoStarted = false;
-                const progressTracked = { 25: false, 50: false, 75: false, 90: false };
+
+                // -----------------------------------------------
+                // Marcos de tempo assistido (em minutos).
+                // Usamos tempo absoluto em vez de porcentagem pois
+                // durante uma live a duração total não é conhecida.
+                // -----------------------------------------------
+                const TIME_MILESTONES_MINUTES = [5, 15, 30, 45, 60];
+                const milestonesTracked = {};
+                TIME_MILESTONES_MINUTES.forEach(m => milestonesTracked[m] = false);
 
                 // Função chamada automaticamente pelo YouTube quando a API estiver pronta
                 window.onYouTubeIframeAPIReady = () => {
@@ -293,29 +301,27 @@
                                         pushEvent('video_start', {});
                                     }
 
-                                    // Inicia monitoramento de progresso a cada 5 segundos
+                                    // Inicia monitoramento de progresso a cada 10 segundos
                                     clearInterval(progressInterval);
                                     progressInterval = setInterval(() => {
-                                        const duration = player.getDuration();
-                                        const current = player.getCurrentTime();
-                                        if (duration > 0) {
-                                            const pct = (current / duration) * 100;
+                                        const currentSeconds = player.getCurrentTime();
+                                        const currentMinutes = currentSeconds / 60;
 
-                                            // -----------------------------------------------
-                                            // 6. EVENTO: video_progress
-                                            //    Disparado nos marcos: 25%, 50%, 75% e 90%.
-                                            //    Cada marco é disparado apenas uma vez.
-                                            // -----------------------------------------------
-                                            [25, 50, 75, 90].forEach((threshold) => {
-                                                if (pct >= threshold && !progressTracked[threshold]) {
-                                                    progressTracked[threshold] = true;
-                                                    pushEvent('video_progress', {
-                                                        video_percent: threshold,
-                                                    });
-                                                }
-                                            });
-                                        }
-                                    }, 5000);
+                                        // -----------------------------------------------
+                                        // 6. EVENTO: video_progress
+                                        //    Disparado nos marcos: 5, 15, 30, 45 e 60 minutos.
+                                        //    Ideal para lives, onde a duração total é desconhecida.
+                                        //    Cada marco é disparado apenas uma vez por sessão.
+                                        // -----------------------------------------------
+                                        TIME_MILESTONES_MINUTES.forEach((milestone) => {
+                                            if (currentMinutes >= milestone && !milestonesTracked[milestone]) {
+                                                milestonesTracked[milestone] = true;
+                                                pushEvent('video_progress', {
+                                                    minutes_watched: milestone,
+                                                });
+                                            }
+                                        });
+                                    }, 10000);
 
                                 } else {
                                     // Para o monitoramento quando o vídeo não está tocando
