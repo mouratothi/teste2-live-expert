@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <meta name="description" content="Sala de Transmissão Woca Expert. A maior evolução em projetos elétricos está chegando.">
+    <title>Transmissão Ao Vivo - Woca Expert</title>
+    
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-WRJZTZP');</script>
+    <!-- End Google Tag Manager -->
+
+    <link rel="preconnect" href="https://cdn.tailwindcss.com">
+    <link rel="preconnect" href="https://api.fontshare.com">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500,600,700,800&display=swap" rel="stylesheet">
+
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+        /* Configurações Globais DARK MODE */
+        :root {
+            --color-bg: #0B1120; /* Fundo azul ultra escuro */
+            --color-text: #f8fafc;
+            --color-brand-orange: #DD520C;
+            --color-brand-blue: #2542AB;
+        }
+
+        body {
+            font-family: 'Switzer', sans-serif;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Animações de Fundo (Ambient Light adaptada para Dark Mode) */
+        .ambient-light {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.3;
+            animation: float 12s infinite ease-in-out;
+            will-change: transform;
+        }
+
+        .orb-1 {
+            width: 70vw;
+            height: 70vw;
+            max-width: 800px;
+            max-height: 800px;
+            background: radial-gradient(circle, var(--color-brand-blue) 0%, transparent 60%);
+            top: -20%;
+            left: -10%;
+            animation-delay: 0s;
+        }
+
+        .orb-2 {
+            width: 50vw;
+            height: 50vw;
+            max-width: 600px;
+            max-height: 600px;
+            background: radial-gradient(circle, var(--color-brand-orange) 0%, transparent 70%);
+            bottom: -10%;
+            right: -10%;
+            animation-delay: -6s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(30px, -40px); }
+        }
+
+        /* Navbar Flutuante Escura */
+        .glass-nav-dark {
+            background: rgba(11, 17, 32, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Gradiente do Texto */
+        .text-expert-highlight {
+             background: linear-gradient(90deg, #DD520C 0%, #4facfe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Animações Básicas */
+        .fade-in { opacity: 0; animation: fadeIn 0.8s ease-out forwards; }
+        .slide-up { opacity: 0; transform: translateY(20px); animation: slideUp 0.8s ease-out forwards; }
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+
+        @keyframes fadeIn { to { opacity: 1; } }
+        @keyframes slideUp { to { opacity: 1; transform: translateY(0); } }
+
+        /* Estilo da caixa de Vídeo/Espera */
+        .video-placeholder-glass {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5), inset 0 0 0 1px rgba(255,255,255,0.05);
+        }
+
+        /* Animação do Ponto de Ao Vivo */
+        .pulse-red {
+            animation: pulse-red-anim 2s infinite;
+        }
+
+        @keyframes pulse-red-anim {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(220, 38, 38, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WRJZTZP"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    
+    <div class="ambient-light">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+    </div>
+    
+    <div id="root"></div>
+
+    <script type="text/babel">
+
+        // ==========================================
+        // CONFIGURAÇÕES DA LIVE (THIAGO, EDITE AQUI!)
+        // ==========================================
+        const CONFIG = {
+            // Exemplo de ID: se a URL for youtube.com/watch?v=Q5cCWN_PUK0, o ID é Q5cCWN_PUK0
+            videoId: 'IZS6Crw33yw', 
+            
+            // O domínio exato onde esta página vai rodar (crucial para o chat funcionar)
+            // Pegamos automaticamente para funcionar no GitHub Pages, localhost e no domínio final!
+            domain: window.location.hostname 
+        };
+        // ==========================================
+
+
+        // ==========================================
+        // HELPER: DISPARO DE EVENTOS PARA O GTM
+        // ==========================================
+        function pushEvent(eventName, extraParams) {
+            window.dataLayer = window.dataLayer || [];
+            const params = window.location.search;
+            const urlParams = new URLSearchParams(params);
+
+            window.dataLayer.push({
+                event: eventName,
+                video_id: CONFIG.videoId,
+                utm_source: urlParams.get('utm_source') || null,
+                utm_medium: urlParams.get('utm_medium') || null,
+                utm_campaign: urlParams.get('utm_campaign') || null,
+                utm_content: urlParams.get('utm_content') || null,
+                event_timestamp: new Date().toISOString(),
+                ...extraParams
+            });
+
+            console.log('[DataLayer] Evento disparado:', eventName, extraParams);
+        }
+        // ==========================================
+
+
+        // --- NAVBAR ---
+        const Navbar = () => {
+            return (
+                <nav className="fixed top-4 w-[95%] max-w-[1400px] z-50 glass-nav-dark rounded-2xl transition-all duration-300">
+                    <div className="px-6 h-16 md:h-20 flex items-center justify-center relative">
+                        <img 
+                            src="https://i.ibb.co/kNsvsJx/Logo-Woca-Grande.png" 
+                            alt="Woca Logo" 
+                            className="h-8 md:h-10 object-contain opacity-90 hover:opacity-100 transition-opacity brightness-0 invert" 
+                        />
+                    </div>
+                </nav>
+            );
+        };
+
+        // --- MAIN ROOM CONTENT ---
+        const LiveRoom = () => {
+            const [userNome, setUserNome] = React.useState(null);
+            const [userEmail, setUserEmail] = React.useState(null);
+
+            // -----------------------------------------------
+            // 1. CAPTURA DE DADOS DA URL (BREVO + UTMs)
+            //    No link do e-mail, use o formato:
+            //    ?email={{ contact.EMAIL }}&nome={{ contact.NOME }}&utm_source=email&utm_medium=email&utm_campaign=woca_expert_live
+            // -----------------------------------------------
+            React.useEffect(() => {
+                const urlParams = new URLSearchParams(window.location.search);
+                const email = urlParams.get('email');
+                const nome = urlParams.get('nome');
+
+                if (email) setUserEmail(email);
+                if (nome) setUserNome(nome);
+
+                // -----------------------------------------------
+                // 2. EVENTO: page_view_live
+                //    Disparado para TODOS os visitantes ao carregar a página.
+                //    Traz os dados de origem para segmentação.
+                // -----------------------------------------------
+                pushEvent('page_view_live', {
+                    lead_email: email || null,
+                    lead_nome: nome || null,
+                    traffic_source: urlParams.get('utm_source') || 'direct',
+                });
+
+                // -----------------------------------------------
+                // 3. EVENTO: lead_identified
+                //    Disparado apenas para quem veio do e-mail com os dados identificados.
+                // -----------------------------------------------
+                if (email) {
+                    pushEvent('lead_identified', {
+                        lead_email: email,
+                        lead_nome: nome || null,
+                        traffic_source: urlParams.get('utm_source') || 'direct',
+                    });
+                }
+
+            }, []);
+
+
+            // -----------------------------------------------
+            // 4. PLAYER DO YOUTUBE COM IFRAME API
+            //    Substitui o iframe simples para permitir capturar
+            //    eventos de vídeo (play, progresso, fim).
+            // -----------------------------------------------
+            React.useEffect(() => {
+                if (CONFIG.videoId === 'SEU_ID_DO_VIDEO_AQUI') return;
+
+                // Carrega o script da YouTube IFrame API
+                const tag = document.createElement('script');
+                tag.src = 'https://www.youtube.com/iframe_api';
+                document.body.appendChild(tag);
+
+                let player;
+                let progressInterval;
+                let videoStarted = false;
+                const progressTracked = { 25: false, 50: false, 75: false, 90: false };
+
+                // Função chamada automaticamente pelo YouTube quando a API estiver pronta
+                window.onYouTubeIframeAPIReady = () => {
+                    player = new YT.Player('yt-player', {
+                        videoId: CONFIG.videoId,
+                        playerVars: {
+                            autoplay: 1,
+                            rel: 0,
+                        },
+                        events: {
+                            onStateChange: (event) => {
+
+                                // --- VÍDEO INICIOU OU VOLTOU A TOCAR ---
+                                if (event.data === YT.PlayerState.PLAYING) {
+                                    
+                                    // -----------------------------------------------
+                                    // 5. EVENTO: video_start
+                                    //    Disparado apenas uma vez, na primeira vez que o vídeo toca.
+                                    // -----------------------------------------------
+                                    if (!videoStarted) {
+                                        videoStarted = true;
+                                        pushEvent('video_start', {});
+                                    }
+
+                                    // Inicia monitoramento de progresso a cada 5 segundos
+                                    clearInterval(progressInterval);
+                                    progressInterval = setInterval(() => {
+                                        const duration = player.getDuration();
+                                        const current = player.getCurrentTime();
+                                        if (duration > 0) {
+                                            const pct = (current / duration) * 100;
+
+                                            // -----------------------------------------------
+                                            // 6. EVENTO: video_progress
+                                            //    Disparado nos marcos: 25%, 50%, 75% e 90%.
+                                            //    Cada marco é disparado apenas uma vez.
+                                            // -----------------------------------------------
+                                            [25, 50, 75, 90].forEach((threshold) => {
+                                                if (pct >= threshold && !progressTracked[threshold]) {
+                                                    progressTracked[threshold] = true;
+                                                    pushEvent('video_progress', {
+                                                        video_percent: threshold,
+                                                    });
+                                                }
+                                            });
+                                        }
+                                    }, 5000);
+
+                                } else {
+                                    // Para o monitoramento quando o vídeo não está tocando
+                                    clearInterval(progressInterval);
+                                }
+
+                                // --- VÍDEO TERMINOU ---
+                                if (event.data === YT.PlayerState.ENDED) {
+                                    clearInterval(progressInterval);
+
+                                    // -----------------------------------------------
+                                    // 7. EVENTO: video_complete
+                                    //    Disparado quando o vídeo chega ao fim.
+                                    // -----------------------------------------------
+                                    pushEvent('video_complete', {});
+                                }
+                            }
+                        }
+                    });
+                };
+
+                // Cleanup ao desmontar o componente
+                return () => {
+                    clearInterval(progressInterval);
+                    if (player && typeof player.destroy === 'function') {
+                        player.destroy();
+                    }
+                };
+            }, []);
+
+            return (
+                <section className="w-full max-w-6xl flex flex-col items-center justify-center pt-24 md:pt-32 pb-16 z-10 px-4">
+                    
+                    {/* Header Copy */}
+                    <div className="text-center flex flex-col items-center gap-5 slide-up">
+                        
+                        {/* BADGE DE AO VIVO */}
+                        <div className="inline-flex items-center p-[2px] rounded-full bg-gradient-to-r from-red-600 to-red-900 shadow-lg shadow-red-900/20">
+                            <div className="bg-[#0B1120] px-5 py-2 rounded-full flex items-center gap-3 w-full h-full">
+                                <div className="w-2.5 h-2.5 rounded-full bg-red-500 pulse-red"></div>
+                                <span className="text-xs md:text-sm font-bold text-white tracking-widest uppercase">
+                                    Estamos ao vivo
+                                </span>
+                            </div>
+                        </div>
+
+                        {/* NOME BLINDADO */}
+                        <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-white leading-tight max-w-4xl mt-2">
+                            A Revolução do DXF no <span className="text-expert-highlight font-black inline-block whitespace-nowrap">Woca Expert</span>
+                        </h1>
+
+                        {/* Mensagem de Boas-vindas Dinâmica */}
+                        {/* Exibe o NOME quando identificado. Se não tiver nome mas tiver e-mail, usa o e-mail. */}
+                        <p className="text-base md:text-lg text-gray-400 max-w-2xl font-medium mt-2 leading-relaxed">
+                            {userNome ? (
+                                <span>Bem-vindo(a), <strong className="text-white">{userNome}</strong>! Acomode-se e aproveite o conteúdo.</span>
+                            ) : userEmail ? (
+                                <span>Bem-vindo(a), <strong className="text-white">{userEmail}</strong>! Acomode-se e aproveite o conteúdo.</span>
+                            ) : (
+                                "Acomode-se! Acompanhe abaixo o lançamento da maior evolução em projetos elétricos."
+                            )}
+                        </p>
+                    </div>
+
+                    {/* GRID: PLAYER DE VÍDEO + CHAT */}
+                    <div className="w-full mt-10 grid grid-cols-1 lg:grid-cols-3 gap-6 slide-up delay-100">
+                        
+                        {/* COLUNA DO VÍDEO (Ocupa 2/3 no desktop) */}
+                        <div className="lg:col-span-2 w-full aspect-video video-placeholder-glass rounded-[24px] overflow-hidden relative shadow-2xl">
+                            {CONFIG.videoId !== 'SEU_ID_DO_VIDEO_AQUI' ? (
+                                // Player via YouTube IFrame API — necessário para capturar eventos de vídeo
+                                // O div abaixo é substituído pelo player do YouTube automaticamente
+                                <div id="yt-player" className="absolute top-0 left-0 w-full h-full"></div>
+                            ) : (
+                                <div className="absolute inset-0 flex flex-col items-center justify-center text-gray-500 p-8 text-center">
+                                    <svg className="w-12 h-12 mb-4 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                                    <p>O player do YouTube aparecerá aqui assim que você configurar o <b>CONFIG.videoId</b> no código.</p>
+                                </div>
+                            )}
+                        </div>
+
+                        {/* COLUNA DO CHAT (Ocupa 1/3 no desktop) */}
+                        <div className="lg:col-span-1 w-full h-[500px] lg:h-full video-placeholder-glass rounded-[24px] overflow-hidden relative">
+                            {CONFIG.videoId !== 'SEU_ID_DO_VIDEO_AQUI' && CONFIG.domain !== 'SEU_DOMINIO_AQUI' ? (
+                                <iframe 
+                                    className="absolute top-0 left-0 w-full h-full"
+                                    src={`https://www.youtube.com/live_chat?v=${CONFIG.videoId}&embed_domain=${CONFIG.domain}&dark_theme=1`} 
+                                    frameBorder="0">
+                                </iframe>
+                            ) : (
+                                <div className="absolute inset-0 flex flex-col items-center justify-center text-gray-500 p-8 text-center">
+                                    <svg className="w-10 h-10 mb-4 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
+                                    <p className="text-sm">Configure o domínio e o ID do vídeo para ativar o chat ao vivo.</p>
+                                </div>
+                            )}
+                        </div>
+
+                    </div>
+
+                    {/* Tópicos da Live (Mantido para reforçar o conteúdo enquanto assistem) */}
+                    <div className="w-full max-w-3xl mt-12 bg-white/5 border border-white/10 backdrop-blur-md rounded-3xl p-6 md:p-10 slide-up delay-200 shadow-xl">
+                        <h3 className="text-xl md:text-2xl font-bold text-white mb-6 md:mb-8 text-center md:text-left flex items-center justify-center md:justify-start gap-3">
+                            <svg className="w-6 h-6 text-[#DD520C]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                            O que está rolando agora:
+                        </h3>
+                        
+                        <div className="flex flex-col gap-3">
+                            {[
+                                "Importação de DXF em tempo real",
+                                "Criando um projeto elétrico do zero",
+                                "Liberação da condição exclusiva",
+                                "Sorteio ao vivo"
+                            ].map((item, idx) => (
+                                <div key={idx} className="flex items-center gap-4 p-4 md:p-5 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/30 transition-all group w-full">
+                                    <div className="w-8 h-8 rounded-full bg-gradient-to-r from-[#DD520C]/20 to-[#2542AB]/20 border border-white/20 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform shadow-inner">
+                                        <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M5 13l4 4L19 7"></path></svg>
+                                    </div>
+                                    <span className="text-gray-300 font-medium md:text-lg tracking-wide group-hover:text-white transition-colors">{item}</span>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+
+                </section>
+            );
+        };
+
+        // --- FOOTER ---
+        const Footer = () => {
+            return (
+                <footer className="w-full border-t border-white/10 bg-black/20 backdrop-blur-sm mt-auto relative z-10">
+                    <div className="max-w-7xl mx-auto px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
+                        <div className="flex flex-col items-center md:items-start gap-2">
+                            <img src="https://i.ibb.co/kNsvsJx/Logo-Woca-Grande.png" alt="Woca" className="h-6 opacity-40 brightness-0 invert" />
+                            <p className="text-xs text-gray-500">© 2026 Woca Elétrica por Ocalev</p>
+                        </div>
+                    </div>
+                </footer>
+            );
+        };
+
+        // --- APP COMPONENT ---
+        const App = () => {
+            return (
+                <div className="min-h-screen relative flex flex-col items-center overflow-x-hidden selection:bg-[#DD520C] selection:text-white">
+                    <Navbar />
+                    <LiveRoom />
+                    <Footer />
+                </div>
+            );
+        };
+
+        // RENDER LOGIC
+        const rootElement = document.getElementById('root');
+        const root = ReactDOM.createRoot(rootElement);
+        root.render(<App />);
+
+    </script>
+</body>
+</html>
